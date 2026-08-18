@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turbo Tanks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a2340;
+      --cream: #fff8e8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1020; }
+    #c { display: block; width: 100%; height: 100%; }
+    #hud {
+      position: fixed; inset: 0; pointer-events: none;
+      font-family: Nunito, system-ui, sans-serif; color: #fff;
+    }
+    #title {
+      position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+      font-weight: 900; letter-spacing: 0.08em; font-size: 22px;
+      text-shadow: 0 3px 0 #1a2340, 0 8px 18px rgba(0,0,0,.35);
+    }
+    #title span { color: #ffd24a; }
+    .scoreboard {
+      position: absolute; top: 16px; left: 18px; display: flex; gap: 10px;
+    }
+    .chip {
+      background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+      border: 2px solid rgba(255,255,255,.35);
+      border-radius: 16px; padding: 8px 14px 8px 10px;
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.25);
+      backdrop-filter: blur(8px);
+    }
+    .dot { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2); }
+    .chip b { font-size: 20px; }
+    .chip small { display: block; opacity: .85; font-size: 11px; letter-spacing: .06em; }
+    #round {
+      position: absolute; top: 16px; right: 18px;
+      background: rgba(26,35,64,.55); border: 2px solid rgba(255,255,255,.28);
+      border-radius: 16px; padding: 8px 14px; backdrop-filter: blur(8px);
+      text-align: right;
+    }
+    #banner {
+      position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%);
+      font-size: 56px; font-weight: 900; letter-spacing: .04em;
+      text-shadow: 0 4px 0 #1a2340, 0 16px 30px rgba(0,0,0,.4);
+      opacity: 0; transition: opacity .25s ease;
+      text-align: center; white-space: nowrap;
+    }
+    #banner.show { opacity: 1; }
+    #help {
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: rgba(26,35,64,.5); border: 2px solid rgba(255,255,255,.22);
+      border-radius: 999px; padding: 8px 16px; font-size: 13px;
+      backdrop-filter: blur(8px); white-space: nowrap;
+    }
+    #minimap {
+      position: absolute; bottom: 16px; right: 16px;
+      width: 168px; height: 126px; border-radius: 14px;
+      border: 3px solid rgba(255,255,255,.45);
+      box-shadow: 0 10px 24px rgba(0,0,0,.35);
+      background: #2d6a4f;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="hud">
+    <div id="title">TURBO <span>TANKS</span></div>
+    <div class="scoreboard">
+      <div class="chip"><div class="dot" style="background:#3aa0ff"></div><div><small>YOU</small><b id="s0">0</b></div></div>
+      <div class="chip"><div class="dot" style="background:#ff4d6d"></div><div><small>RUBY</small><b id="s1">0</b></div></div>
+      <div class="chip"><div class="dot" style="background:#7bff6b"></div><div><small>LIME</small><b id="s2">0</b></div></div>
+    </div>
+    <div id="round"><small>ROUND</small><div><b id="rn">1</b></div></div>
+    <div id="banner"></div>
+    <div id="help">WASD / Arrows move · Space fire · R restart · 1–3 cameras</div>
+    <canvas id="minimap" width="168" height="126"></canvas>
+  </div>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
